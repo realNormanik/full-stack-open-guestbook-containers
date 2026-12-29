@@ -1,0 +1,45 @@
+services:
+  nginx:
+    image: nginx:1.28-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx.dev.conf:/etc/nginx/nginx.conf:ro
+    depends_on: [frontend, backend]
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: dev.Dockerfile
+    volumes:
+      - ./frontend:/usr/src/app
+      - frontend_modules:/usr/src/app/node_modules
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: dev.Dockerfile
+    environment:
+      MONGODB_URI: mongodb://mongo:27017
+      MONGODB_NAME: Guestbook
+    volumes:
+      - ./backend:/usr/src/app
+      - backend_modules:/usr/src/app/node_modules
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  mongo:
+    image: mongo:8
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  frontend_modules:
+  backend_modules:
+  mongo_data:
