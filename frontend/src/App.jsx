@@ -18,7 +18,7 @@ const App = () => {
       setEntries(await request())
       setError('')
     } catch (e) {
-      setError(`Operacja nie powiodła się. ${e.message}`)
+      setError(`connected failed. ${e.message}`)
     }
   }
 
@@ -40,20 +40,20 @@ const App = () => {
 
   return (
     <main>
-      <h1>Księga gości</h1>
+      <h1>Guest Book</h1>
       <form onSubmit={add}>
-        <p><input placeholder="Imię" required maxLength={40}
+        <p><input placeholder="Name" required maxLength={40}
           value={author} onChange={(e) => setAuthor(e.target.value)} /></p>
-        <p><input placeholder="Wiadomość" required maxLength={200}
+        <p><input placeholder="Message" required maxLength={200}
           value={message} onChange={(e) => setMessage(e.target.value)} /></p>
-        <button>Dodaj wpis</button>
+        <button>Add entry</button>
       </form>
       {error && <p role="alert">{error}</p>}
       <ul>
         {entries.map((entry) => (
           <li key={entry._id}>
             <strong>{entry.author}</strong>: {entry.message}{' '}
-            <button onClick={() => run(() => request(`/${entry._id}`, { method: 'DELETE' }))}>Usuń</button>
+            <button onClick={() => run(() => request(`/${entry._id}`, { method: 'DELETE' }))}>Delete</button>
           </li>
         ))}
       </ul>

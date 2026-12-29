@@ -1,7 +1,8 @@
 import mongoose from 'mongoose'
 import Entry from './entry.js'
 
-const { MONGODB_URI, MONGODB_NAME } = process.env
+const MONGODB_URI = process.env.MONGODB_URI
+const MONGODB_NAME = process.env.MONGODB_NAME
 
 if (!MONGODB_URI || !MONGODB_NAME) {
   console.log('missing MONGODB_URI or MONGODB_NAME')
@@ -9,9 +10,9 @@ if (!MONGODB_URI || !MONGODB_NAME) {
 }
 
 const examples = [
-  { author: 'Ala', message: 'Świetna strona!' },
-  { author: 'Bartek', message: 'Pozdrowienia dla wszystkich.' },
-  { author: 'Celina', message: 'Wpadnę tu jeszcze.' },
+  { author: 'Alice', message: 'Great website!' },
+  { author: 'John', message: 'Greetings to everyone.' },
+  { author: 'Proxy', message: 'I ll stop by here again.' },
 ]
 
 try {

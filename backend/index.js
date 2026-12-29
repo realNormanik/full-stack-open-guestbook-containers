@@ -2,7 +2,8 @@ import express from 'express'
 import mongoose from 'mongoose'
 import Entry from './entry.js'
 
-const { MONGODB_URI, MONGODB_NAME } = process.env
+const MONGODB_URI = process.env.MONGODB_URI
+const MONGODB_NAME = process.env.MONGODB_NAME
 const PORT = process.env.PORT || 3000
 
 if (!MONGODB_URI || !MONGODB_NAME) {
