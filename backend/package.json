@@ -4,11 +4,13 @@
   "type": "module",
   "scripts": {
     "start": "node index.js",
-    "dev": "node --watch index.js",
-    "seed": "node seed.js"
+    "build": "npm --prefix ../frontend ci --include=dev && npm --prefix ../frontend run build && rm -rf dist && cp -r ../frontend/dist dist",
+    "dev": "nodemon --exec \"node --env-file-if-exists=.env\" index.js",
+    "seed": "node --env-file-if-exists=.env seed.js"
   },
   "dependencies": {
     "express": "^5.3.0",
-    "mongoose": "^9.13.7"
+    "mongoose": "^9.13.7",
+    "nodemon": "^3.1.15"
   }
 }

@@ -1,0 +1,237 @@
+@import "tailwindcss";
+
+@theme {
+  /* Typography: wide geometric sans for headings, rounded humanist sans for everything else */
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Light theme: white wall, plum stage, marigold action */
+  --color-background: oklch(99% 0.003 320);
+  --color-foreground: oklch(25% 0.06 325);
+  --color-muted: oklch(48% 0.04 325);
+
+  --color-stage: oklch(32% 0.11 330);
+  --color-on-stage: oklch(97% 0.012 330);
+  --color-stage-muted: oklch(83% 0.05 330);
+
+  --color-accent: oklch(83% 0.165 80);
+  --color-accent-hover: oklch(88% 0.14 85);
+  --color-on-accent: oklch(24% 0.06 60);
+
+  --color-peach: oklch(91% 0.06 55);
+  --color-mint: oklch(92% 0.06 165);
+  --color-sky: oklch(91% 0.05 235);
+  --color-lilac: oklch(91% 0.055 305);
+
+  --color-danger: oklch(48% 0.19 27);
+  --color-danger-soft: oklch(94% 0.04 27);
+
+  --animate-pop: pop 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+/* Dark theme: aubergine night, deeper stage, jewel-toned bubbles */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: oklch(17% 0.025 325);
+    --color-foreground: oklch(95% 0.012 325);
+    --color-muted: oklch(73% 0.03 325);
+
+    --color-stage: oklch(25% 0.075 330);
+
+    --color-peach: oklch(33% 0.065 50);
+    --color-mint: oklch(32% 0.055 170);
+    --color-sky: oklch(33% 0.065 240);
+    --color-lilac: oklch(33% 0.08 305);
+
+    --color-danger: oklch(83% 0.11 25);
+    --color-danger-soft: oklch(30% 0.08 25);
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+  }
+
+  body {
+    @apply m-0 min-h-screen bg-background font-sans text-base leading-relaxed text-foreground antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply m-0 font-display;
+  }
+
+  h1 {
+    @apply text-5xl leading-[1.05] font-extrabold tracking-tighter xl:text-6xl;
+  }
+
+  h2 {
+    @apply text-2xl leading-tight font-bold tracking-tight;
+  }
+
+  h3 {
+    @apply text-lg font-semibold;
+  }
+
+  p {
+    @apply m-0;
+  }
+
+  ul {
+    @apply m-0 list-none p-0;
+  }
+
+  button {
+    @apply cursor-pointer disabled:cursor-wait disabled:opacity-60;
+  }
+
+  ::selection {
+    @apply bg-accent text-on-accent;
+  }
+
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-accent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 1ms !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}
+
+/* App frame: split screen, fixed stage on the left, message wall on the right */
+@utility split {
+  @apply grid min-h-screen lg:grid-cols-[minmax(24rem,2fr)_3fr];
+}
+
+@utility stage {
+  @apply flex flex-col gap-10 bg-stage px-6 py-10 text-on-stage sm:px-10 lg:sticky lg:top-0 lg:h-screen lg:justify-center-safe lg:overflow-y-auto xl:px-16;
+}
+
+@utility stage-intro {
+  @apply flex flex-col gap-4;
+}
+
+@utility stage-lead {
+  @apply max-w-sm text-lg text-stage-muted;
+}
+
+@utility wall {
+  @apply flex min-w-0 flex-col gap-8 px-5 py-10 sm:px-10 lg:py-16 xl:px-16;
+}
+
+@utility wall-head {
+  @apply flex flex-wrap items-baseline justify-between gap-2;
+}
+
+@utility wall-count {
+  @apply text-sm font-bold text-muted tabular-nums;
+}
+
+/* Message wall: masonry of speech bubbles in rotating tints */
+@utility bubbles {
+  @apply columns-1 gap-5 md:columns-2;
+}
+
+@utility bubble-item {
+  @apply mb-6 flex animate-pop break-inside-avoid flex-col gap-2;
+
+  &:nth-child(4n + 1) {
+    --tint: var(--color-peach);
+  }
+
+  &:nth-child(4n + 2) {
+    --tint: var(--color-mint);
+  }
+
+  &:nth-child(4n + 3) {
+    --tint: var(--color-sky);
+  }
+
+  &:nth-child(4n + 4) {
+    --tint: var(--color-lilac);
+  }
+}
+
+@utility bubble {
+  @apply m-0 rounded-[2rem] rounded-bl-md bg-(--tint) p-6 font-display text-lg leading-relaxed whitespace-pre-line wrap-anywhere;
+}
+
+@utility signature {
+  @apply flex items-center justify-between gap-3 pl-2;
+}
+
+@utility signature-name {
+  @apply flex min-w-0 items-center gap-2.5 text-sm font-extrabold wrap-anywhere;
+
+  &::before {
+    content: '';
+    @apply size-3 shrink-0 rounded-full bg-(--tint) ring-1 ring-foreground/20;
+  }
+}
+
+@utility btn-delete {
+  @apply min-h-11 shrink-0 rounded-full border-0 bg-transparent px-4 text-sm font-bold text-muted transition-colors hover:bg-danger-soft hover:text-danger;
+}
+
+/* Form on the stage: underlined fields, pill button */
+@utility sign-form {
+  @apply flex max-w-md flex-col gap-6;
+}
+
+@utility field {
+  @apply flex flex-col gap-1;
+}
+
+@utility field-head {
+  @apply flex items-baseline justify-between gap-3 text-sm font-bold text-stage-muted;
+}
+
+@utility field-input {
+  @apply w-full rounded-none border-0 border-b-2 border-on-stage/30 bg-transparent px-0 py-2 text-lg text-on-stage transition-colors placeholder:text-on-stage/50 hover:border-on-stage/60 focus:border-accent focus:outline-none focus-visible:outline-none;
+
+  &:is(textarea) {
+    @apply min-h-24 resize-y;
+  }
+}
+
+@utility btn-sign {
+  @apply min-h-14 self-start rounded-full border-0 bg-accent px-10 font-display text-base font-bold text-on-accent transition enabled:hover:-translate-y-0.5 enabled:hover:bg-accent-hover;
+}
+
+/* States */
+@utility notice-error {
+  @apply rounded-2xl bg-danger-soft px-5 py-4 font-bold text-danger;
+}
+
+@utility empty {
+  @apply flex flex-col gap-1 rounded-[2rem] rounded-bl-md bg-lilac p-8;
+}
+
+@utility loading {
+  @apply flex items-center gap-2 text-muted;
+
+  &::before {
+    content: '';
+    @apply size-4 animate-spin rounded-full border-2 border-muted/30 border-t-accent;
+  }
+}
+
+@utility u1 {
+  @apply flex flex-col items-center;
+}
