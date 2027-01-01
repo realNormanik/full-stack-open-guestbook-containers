@@ -1,16 +1,17 @@
 {
   "name": "guestbook-backend",
   "private": true,
-  "type": "module",
   "scripts": {
-    "start": "node index.js",
+    "start": "node --env-file-if-exists=.env ./bin/www",
     "build": "npm --prefix ../frontend ci --include=dev && npm --prefix ../frontend run build && rm -rf dist && cp -r ../frontend/dist dist",
-    "dev": "nodemon --exec \"node --env-file-if-exists=.env\" index.js",
+    "dev": "nodemon --exec \"node --env-file-if-exists=.env\" ./bin/www",
     "seed": "node --env-file-if-exists=.env seed.js"
   },
   "dependencies": {
+    "debug": "^4.4.3",
     "express": "^5.3.0",
     "mongoose": "^9.13.7",
+    "morgan": "^1.12.1",
     "nodemon": "^3.1.15"
   }
 }

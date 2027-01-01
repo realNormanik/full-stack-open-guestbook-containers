@@ -34,14 +34,22 @@ The other exercises of the course are kept in a separate repository:
 ```
 full-stack-open-guestbook-containers/
 ├── backend/
+│   ├── bin/
+│   │   └── www
+│   ├── mongo/
+│   │   ├── models
+│   │   │   └── Entry.js
+│   │   └── index.js
+│   ├── routes/
+│   │   └── entries.js
+│   ├── util/
+│   │   └── config.js
 │   ├── .dockerignore
+│   ├── app.js
 │   ├── dev.Dockerfile
 │   ├── Dockerfile
-│   ├── entry.js
-│   ├── index.js
 │   ├── package-lock.json
-│   ├── package.json
-│   └── seed.js
+│   └── package.json
 ├── frontend/
 │   ├── public/
 │   │   └── favicon.ico

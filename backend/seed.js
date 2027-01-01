@@ -1,33 +1,33 @@
-import mongoose from "mongoose";
-import Entry from "./entry.js";
+const mongoose = require("mongoose");
+const Entry = require("./mongo/models/Entry");
+const { MONGODB_URI, MONGODB_NAME } = require("./util/config");
 
-const MONGODB_URI = process.env.MONGODB_URI;
-const MONGODB_NAME = process.env.MONGODB_NAME;
-
-if (!MONGODB_URI || !MONGODB_NAME) {
-  console.log("missing MONGODB_URI or MONGODB_NAME");
-  process.exit(1);
-};
-
-const examples = [
+const entries = [
   { author: "Alice", message: "Great website!" },
   { author: "John", message: "Greetings to everyone." },
-  { author: "Proxy", message: "I'll stop by here again." },
+  { author: "Proxy", message: "I'll stop by here again." }
 ];
 
-try {
+const seed = async () => {
+  if (!MONGODB_URI || !MONGODB_NAME) {
+    throw new Error("MONGODB_URI and MONGODB_NAME must be set");
+  };
+
   await mongoose.connect(MONGODB_URI, { dbName: MONGODB_NAME });
 
+  // Adds only missing examples, so the command can be run repeatedly
   const result = await Entry.bulkWrite(
-    examples.map((example) => ({
-      updateOne: { filter: example, update: { $setOnInsert: example }, upsert: true },
+    entries.map((entry) => ({
+      updateOne: { filter: entry, update: { $setOnInsert: entry }, upsert: true }
     }))
   );
 
-  console.log(`added ${result.upsertedCount} entries`);
-} catch (error) {
-  console.log("seeding failed:", error.message);
-  process.exitCode = 1;
-} finally {
-  await mongoose.disconnect();
+  console.log(`Seeded ${result.upsertedCount} entries into ${MONGODB_NAME}`);
 };
+
+seed()
+  .catch((error) => {
+    console.error("Seeding failed:", error.message);
+    process.exitCode = 1;
+  })
+  .finally(() => mongoose.disconnect());
